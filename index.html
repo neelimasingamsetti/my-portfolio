@@ -1,0 +1,623 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Singamsetti Neelima | VLSI Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root {
+  --bg:#080b16;
+  --panel:#111a2d;
+  --cyan:#37e6f7;
+  --purple:#a78bfa;
+  --white:#f4f7ff;
+  --muted:#a3aec5;
+  --border:rgba(130,160,210,.18);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{font-family:Inter,sans-serif;background:var(--bg);color:var(--white);line-height:1.7;overflow-x:hidden}
+body::before{
+ content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:radial-gradient(circle at 15% 15%,rgba(55,230,247,.09),transparent 28%),
+ radial-gradient(circle at 85% 35%,rgba(167,139,250,.1),transparent 30%),
+ linear-gradient(rgba(255,255,255,.015) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(255,255,255,.015) 1px,transparent 1px);
+ background-size:auto,auto,45px 45px,45px 45px;
+}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+.container{width:min(1120px,90%);margin:auto}
+section{padding:95px 0;scroll-margin-top:80px}
+
+.heading{margin-bottom:40px}
+.heading small{color:var(--cyan);letter-spacing:3px;font-weight:700}
+.heading h2{font-family:Orbitron,sans-serif;font-size:clamp(1.7rem,4vw,2.5rem);margin-top:8px}
+.heading h2 span{color:var(--cyan)}
+.heading p{color:var(--muted);margin-top:10px}
+
+/* NAVBAR */
+header{position:fixed;top:0;width:100%;z-index:1000;background:rgba(8,11,22,.9);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+.navbar{height:75px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:Orbitron,sans-serif;color:var(--cyan);font-weight:800;font-size:1.25rem}
+.nav-links{display:flex;gap:22px;list-style:none}
+.nav-links a{color:var(--muted);font-size:.84rem;transition:.3s}
+.nav-links a:hover{color:var(--cyan)}
+.menu-btn{display:none;background:none;border:0;color:white;font-size:1.5rem;cursor:pointer}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:110px}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:45px}
+.status{display:inline-flex;gap:9px;align-items:center;padding:7px 14px;border:1px solid rgba(55,230,247,.3);border-radius:30px;color:var(--cyan);font-size:.8rem;margin-bottom:25px;background:rgba(55,230,247,.05)}
+.status-dot{width:8px;height:8px;background:#4ade80;border-radius:50%;box-shadow:0 0 12px #4ade80}
+.hero h1{font-family:Orbitron,sans-serif;font-size:clamp(2.2rem,5vw,4rem);line-height:1.25}
+.hero h1 span{color:var(--cyan);text-shadow:0 0 25px rgba(55,230,247,.25)}
+.hero h3{color:var(--purple);margin:18px 0}
+.hero-desc{color:var(--muted);max-width:620px}
+.buttons{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 21px;border-radius:8px;font-size:.87rem;font-weight:700;transition:.3s;cursor:pointer}
+.primary{background:var(--cyan);color:#07111b;border:1px solid var(--cyan)}
+.primary:hover{transform:translateY(-4px);box-shadow:0 0 25px rgba(55,230,247,.3)}
+.outline{color:var(--cyan);border:1px solid rgba(55,230,247,.5);background:transparent}
+.outline:hover{background:rgba(55,230,247,.1);transform:translateY(-4px)}
+.social{display:flex;gap:15px;margin-top:28px}
+.social a{width:43px;height:43px;border:1px solid var(--border);border-radius:50%;display:grid;place-items:center;color:var(--muted);transition:.3s}
+.social a:hover{color:var(--cyan);border-color:var(--cyan);transform:translateY(-4px)}
+.hero-art{display:flex;justify-content:center;align-items:center}
+.orbit{width:300px;height:300px;border:1px solid rgba(55,230,247,.35);border-radius:50%;display:grid;place-items:center;position:relative;animation:float 5s infinite ease-in-out;box-shadow:0 0 55px rgba(55,230,247,.08)}
+.orbit:before{content:"";position:absolute;inset:25px;border:1px dashed var(--purple);border-radius:50%;animation:rotate 20s linear infinite}
+.core{width:180px;height:180px;border-radius:25px;background:linear-gradient(145deg,#172c45,#17142d);border:1px solid rgba(55,230,247,.5);display:grid;place-items:center;text-align:center;box-shadow:0 0 40px rgba(55,230,247,.15)}
+.core i{font-size:4rem;color:var(--cyan)}
+.core p{font-family:Orbitron,sans-serif;color:var(--purple);font-size:.75rem}
+.tag{position:absolute;background:#151d32;border:1px solid var(--border);color:var(--cyan);padding:7px 12px;border-radius:8px;font-size:.75rem}
+.tag1{top:35px;right:-25px}.tag2{bottom:40px;left:-35px}
+@keyframes float{50%{transform:translateY(-13px)}}
+@keyframes rotate{to{transform:rotate(360deg)}}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:25px}
+.panel{background:linear-gradient(145deg,#131d33,#0e1425);border:1px solid var(--border);border-radius:14px;padding:28px;transition:.3s}
+.panel:hover{border-color:var(--cyan);transform:translateY(-4px)}
+.panel h3{margin-bottom:15px}
+.panel p{color:var(--muted);font-size:.92rem}
+.info-list{display:grid;gap:13px}
+.info-item{display:flex;gap:12px;color:var(--muted);font-size:.88rem;align-items:flex-start}
+.info-item i{color:var(--cyan);width:18px;margin-top:5px}
+.info-item strong{color:white}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:22px}
+.stat{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:20px 10px;text-align:center}
+.stat h3{font-family:Orbitron,sans-serif;color:var(--cyan);font-size:1.5rem}
+.stat p{font-size:.75rem;color:var(--muted)}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.skill-card{background:var(--panel);border:1px solid var(--border);padding:24px;border-radius:13px;transition:.3s}
+.skill-card:hover{transform:translateY(-5px);border-color:var(--cyan)}
+.skill-card i{font-size:1.7rem;color:var(--cyan);margin-bottom:13px}
+.skill-card h3{font-size:1rem;margin-bottom:13px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:.74rem;color:#c6d2e8;background:rgba(55,230,247,.07);border:1px solid rgba(55,230,247,.15);padding:6px 9px;border-radius:6px}
+
+/* PROJECTS */
+.projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.project{background:linear-gradient(145deg,#131d33,#0e1425);border:1px solid var(--border);border-radius:14px;padding:26px;transition:.3s}
+.project:hover{transform:translateY(-5px);border-color:var(--cyan)}
+.project-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.project-icon{width:47px;height:47px;display:grid;place-items:center;border-radius:12px;background:rgba(55,230,247,.1);color:var(--cyan);font-size:1.3rem}
+.project-top a{color:var(--muted);font-size:1.2rem}
+.project h3{margin-bottom:9px;font-size:1.08rem}
+.project p{color:var(--muted);font-size:.87rem;min-height:75px}
+.project .tags{margin-top:17px}
+.project .tags span{color:var(--purple);background:rgba(167,139,250,.08);border-color:rgba(167,139,250,.15)}
+
+/* TRAINING */
+.timeline{max-width:850px;margin:auto;position:relative}
+.timeline:before{content:"";position:absolute;left:13px;top:5px;bottom:5px;width:2px;background:linear-gradient(var(--cyan),var(--purple))}
+.timeline-item{position:relative;padding-left:47px;margin-bottom:30px}
+.dot{position:absolute;left:5px;top:7px;width:18px;height:18px;background:var(--bg);border:3px solid var(--cyan);border-radius:50%}
+.timeline-content{background:var(--panel);border:1px solid var(--border);padding:23px;border-radius:12px}
+.timeline-content h3{font-size:1.02rem}
+.date{color:var(--cyan);font-size:.8rem;margin:5px 0 10px}
+.timeline-content p{color:var(--muted);font-size:.87rem}
+
+/* EDUCATION */
+.education-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.education-card{background:var(--panel);border:1px solid var(--border);padding:24px;border-radius:13px;transition:.3s}
+.education-card:hover{border-color:var(--purple);transform:translateY(-5px)}
+.education-card i{font-size:1.7rem;color:var(--purple);margin-bottom:14px}
+.education-card h3{font-size:1rem;margin-bottom:8px}
+.education-card p{font-size:.83rem;color:var(--muted)}
+.grade{display:inline-block;color:var(--cyan);font-size:.88rem;font-weight:700;margin-top:12px}
+
+/* HIDDEN CERTIFICATES */
+.hidden-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.hidden-card{background:var(--panel);border:1px solid var(--border);padding:23px;border-radius:13px;transition:.3s}
+.hidden-card:hover{transform:translateY(-5px);border-color:var(--cyan)}
+.hidden-card .cert-icon{font-size:1.8rem;color:var(--cyan);margin-bottom:15px}
+.hidden-card h3{font-size:.97rem;margin-bottom:7px}
+.hidden-card p{color:var(--muted);font-size:.8rem}
+.view-btn{margin-top:15px;border:1px solid rgba(55,230,247,.35);background:rgba(55,230,247,.06);color:var(--cyan);border-radius:7px;padding:9px 13px;cursor:pointer;font-weight:600;font-size:.8rem;transition:.3s}
+.view-btn:hover{background:var(--cyan);color:#07111b}
+.note{font-size:.85rem;color:var(--muted);margin-top:-20px;margin-bottom:25px}
+
+/* CONTACT */
+.contact-box{max-width:750px;margin:auto;text-align:center;background:linear-gradient(145deg,#14243a,#17152f);border:1px solid rgba(55,230,247,.25);border-radius:17px;padding:42px 24px}
+.contact-box h2{font-family:Orbitron,sans-serif;font-size:clamp(1.5rem,4vw,2.2rem)}
+.contact-box h2 span{color:var(--cyan)}
+.contact-box p{color:var(--muted);margin:14px 0 23px}
+.contact-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+footer{border-top:1px solid var(--border);padding:25px;text-align:center;color:var(--muted);font-size:.8rem}
+footer span{color:var(--cyan)}
+
+/* MODAL */
+.modal{display:none;position:fixed;inset:0;z-index:3000;background:rgba(0,0,0,.93);align-items:center;justify-content:center;padding:25px}
+.modal.active{display:flex}
+.modal-content{position:relative;max-width:950px;width:100%;display:flex;justify-content:center}
+.modal-content img{max-width:100%;max-height:85vh;object-fit:contain;border-radius:8px}
+.close{position:absolute;right:0;top:-42px;background:none;border:0;color:white;font-size:2rem;cursor:pointer}
+
+/* ANIMATION */
+.reveal{opacity:0;transform:translateY(22px);transition:.7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+@media(max-width:900px){
+ .hero-grid{grid-template-columns:1fr}
+ .hero-art{margin-top:25px}
+ .about-grid{grid-template-columns:1fr}
+ .skills-grid,.hidden-grid{grid-template-columns:repeat(2,1fr)}
+ .education-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:700px){
+ .menu-btn{display:block}
+ .nav-links{display:none;position:absolute;top:75px;left:0;width:100%;background:#0c1221;border-bottom:1px solid var(--border);flex-direction:column;gap:0;padding:10px 0}
+ .nav-links.active{display:flex}
+ .nav-links li{width:100%;text-align:center}
+ .nav-links a{display:block;padding:11px}
+ .hero{padding-top:125px}
+ .hero-grid{gap:25px}
+ .projects-grid{grid-template-columns:1fr}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ section{padding:75px 0}
+}
+@media(max-width:520px){
+ .skills-grid,.hidden-grid,.education-grid{grid-template-columns:1fr}
+ .hero h1{font-size:2.1rem}
+ .orbit{width:250px;height:250px}
+ .core{width:150px;height:150px}
+ .core i{font-size:3.3rem}
+ .tag1{right:-10px}.tag2{left:-10px}
+ .buttons .btn,.contact-links .btn{width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav class="navbar container">
+  <a href="#home" class="logo"></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#training">Training</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#certificates">Certificates</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section class="hero" id="home">
+<div class="container hero-grid">
+  <div class="reveal">
+    <div class="status"><span class="status-dot"></span> Open to Internship Opportunities</div>
+    <h1>Hi, I'm <span>Singamsetti Neelima</span></h1>
+    <h3>RTL Design & Verification Enthusiast</h3>
+    <p class="hero-desc">
+      I am a final-year B.Tech student specializing in Electronics Engineering
+      (VLSI Design and Technology). I am interested in Digital design,
+      Verilog HDL, and design verification. I enjoy learning hardware
+      concepts and developing digital design projects through simulation.
+    </p>
+    <div class="buttons">
+      <a href="#projects" class="btn primary">Explore Projects <i class="fa-solid fa-arrow-right"></i></a>
+      <a href="#contact" class="btn outline">Contact Me <i class="fa-regular fa-envelope"></i></a>
+    </div>
+    <div class="social">
+      <a href="https://github.com/neelimasingamsetti" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+        <i class="fa-brands fa-github"></i>
+      </a>
+      <a href="https://www.linkedin.com/in/singamsetti-neelima-b43b9a3a6" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+        <i class="fa-brands fa-linkedin-in"></i>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-art reveal">
+    <div class="orbit">
+      <span class="tag tag1">Verilog HDL</span>
+      <span class="tag tag2">Digital Design</span>
+      <div class="core">
+        <div><i class="fa-solid fa-microchip"></i><p>VLSI ENGINEERING</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="container">
+  <div class="heading reveal">
+    <small>01 / ABOUT ME</small>
+    <h2>Who <span>I Am</span></h2>
+    <p>A little introduction about my academic background and technical interests.</p>
+  </div>
+
+  <div class="about-grid">
+    <div class="panel reveal">
+      <h3>My Introduction</h3>
+      <p>
+        I am pursuing B.Tech in Electronics Engineering (VLSI Design and
+        Technology) at SRK Institute of Technology. My academic learning
+        and project work have helped me develop an interest in digital
+        electronics and hardware description languages.
+        <br><br>
+        I have worked on basic digital design projects using Verilog HDL
+        and simulation tools. I am currently strengthening my knowledge
+        of SystemVerilog and verification concepts while seeking
+        internship opportunities in the VLSI domain.
+      </p>
+    </div>
+
+    <div class="panel reveal">
+      <h3>Personal Information</h3>
+      <div class="info-list">
+        <div class="info-item"><i class="fa-solid fa-user"></i><span><strong>Name:</strong> Singamsetti Neelima</span></div>
+        <div class="info-item"><i class="fa-solid fa-graduation-cap"></i><span><strong>Degree:</strong> B.Tech Final Year</span></div>
+        <div class="info-item"><i class="fa-solid fa-microchip"></i><span><strong>Branch:</strong> Electronics Engineering (VLSI Design and Technology)</span></div>
+        <div class="info-item"><i class="fa-solid fa-building-columns"></i><span><strong>College:</strong> SRK Institute of Technology</span></div>
+        <div class="info-item"><i class="fa-solid fa-location-dot"></i><span><strong>Location:</strong> Andhra Pradesh</span></div>
+        <div class="info-item"><i class="fa-solid fa-bullseye"></i><span><strong>Interest:</strong> VLSI Design & Verification</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats reveal">
+    <div class="stat"><h3>7.98</h3><p>Current CGPA</p></div>
+    <div class="stat"><h3>04</h3><p>Digital Design Projects</p></div>
+    <div class="stat"><h3>06</h3><p>Technical Certificates</p></div>
+    <div class="stat"><h3>02</h3><p>Academic Awards</p></div>
+  </div>
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+<div class="container">
+  <div class="heading reveal">
+    <small>02 / TECHNICAL SKILLS</small>
+    <h2>My <span>Skill Set</span></h2>
+    <p>Technologies and concepts I have studied and practiced.</p>
+  </div>
+
+  <div class="skills-grid">
+    <div class="skill-card reveal"><i class="fa-solid fa-microchip"></i><h3>HDL & Programming</h3><div class="tags"><span>Verilog HDL</span><span>SystemVerilog (Basic)</span><span>C Programming</span><span>Python</span></div></div>
+    <div class="skill-card reveal"><i class="fa-solid fa-laptop-code"></i><h3>EDA Tools</h3><div class="tags"><span>Xilinx Vivado</span><span>QuestaSim</span></div></div>
+    <div class="skill-card reveal"><i class="fa-solid fa-diagram-project"></i><h3>Digital Design</h3><div class="tags"><span>Combinational Circuits</span><span>Sequential Circuits</span><span>FSM</span><span>Registers</span><span>ALU</span></div></div>
+    <div class="skill-card reveal"><i class="fa-solid fa-vial-circle-check"></i><h3>Verification Concepts</h3><div class="tags"><span>Testbench Development</span><span>RTL Simulation</span><span>Basic SystemVerilog</span></div></div>
+    <div class="skill-card reveal"><i class="fa-solid fa-book-open"></i><h3>Core Subjects</h3><div class="tags"><span>Digital Electronics</span><span>Semiconductor Basics</span><span>VLSI Fundamentals</span></div></div>
+    <div class="skill-card reveal"><i class="fa-solid fa-code-branch"></i><h3>Development</h3><div class="tags"><span>GitHub</span><span>Problem Solving</span></div></div>
+  </div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+<div class="container">
+  <div class="heading reveal">
+    <small>03 / PROJECTS</small>
+    <h2>My <span>Projects</span></h2>
+    <p>Digital design projects developed and simulated using Verilog HDL.</p>
+  </div>
+
+  <div class="projects-grid">
+    <article class="project reveal">
+      <div class="project-top"><div class="project-icon"><i class="fa-solid fa-calculator"></i></div><a href="https://github.com/neelimasingamsetti/32-bit-ALU-Design" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a></div>
+      <h3>32-bit ALU Design</h3>
+      <p>Designed a 32-bit Arithmetic Logic Unit supporting ADD, SUB, AND, OR, XOR, NOT and SHIFT operations.</p>
+      <div class="tags"><span>Verilog HDL</span><span>Vivado</span><span>QuestaSim</span></div>
+    </article>
+
+    <article class="project reveal">
+      <div class="project-top"><div class="project-icon"><i class="fa-solid fa-calculator"></i></div><a href="https://github.com/neelimasingamsetti" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a></div>
+      <h3>64-bit Calculator</h3>
+      <p>Developed a 64-bit calculator design with arithmetic operations and status outputs for carry, zero, overflow and division-by-zero conditions.</p>
+      <div class="tags"><span>Verilog HDL</span><span>Digital Design</span><span>Simulation</span></div>
+    </article>
+
+    <article class="project reveal">
+      <div class="project-top"><div class="project-icon"><i class="fa-solid fa-check-to-slot"></i></div><a href="https://github.com/neelimasingamsetti" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a></div>
+      <h3>FSM-based Electronic Voting Machine</h3>
+      <p>Designed an FSM-based voting system with candidate selection, vote counting, NOTA handling and status indication.</p>
+      <div class="tags"><span>Verilog HDL</span><span>FSM</span><span>Sequential Logic</span></div>
+    </article>
+
+    <article class="project reveal">
+      <div class="project-top"><div class="project-icon"><i class="fa-solid fa-memory"></i></div><a href="https://github.com/neelimasingamsetti" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a></div>
+      <h3>Parameterized Register</h3>
+      <p>Designed a parameterized 64-bit register with asynchronous reset, enable control and hold behavior. Simulated functional test scenarios using Vivado.</p>
+      <div class="tags"><span>Verilog HDL</span><span>Register</span><span>Vivado</span></div>
+    </article>
+  </div>
+</div>
+</section>
+
+<!-- TRAINING -->
+<section id="training">
+<div class="container">
+  <div class="heading reveal">
+    <small>04 / TRAINING & EXPERIENCE</small>
+    <h2>Learning <span>Journey</span></h2>
+    <p>Training programs and internship experience related to VLSI and semiconductor technology.</p>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item reveal"><span class="dot"></span><div class="timeline-content">
+      <h3>VLSI Verification Intern — KT Semicon</h3>
+      <div class="date">22 May 2026 – 07 July 2026</div>
+      <p>Gained exposure to VLSI verification concepts and SystemVerilog fundamentals through internship training. Learned verification-related concepts and explored an SRAM mini-project.</p>
+    </div></div>
+
+    <div class="timeline-item reveal"><span class="dot"></span><div class="timeline-content">
+      <h3>VLSI Internship — YoungMinds Technology Solutions</h3>
+      <div class="date">May 2025 – July 2025</div>
+      <p>Studied digital electronics, combinational and sequential circuits, flip-flops, shift registers, FSMs and Verilog HDL. Practiced testbench development and simulation using Vivado.</p>
+    </div></div>
+
+    <div class="timeline-item reveal"><span class="dot"></span><div class="timeline-content">
+      <h3>Semiconductor & Manufacturing Training — Ethical Edubrica</h3>
+      <div class="date">Training Program</div>
+      <p>Learned introductory semiconductor manufacturing processes, including mask making, lithography and deposition.</p>
+    </div></div>
+  </div>
+</div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+<div class="container">
+  <div class="heading reveal">
+    <small>05 / EDUCATION</small>
+    <h2>Academic <span>Background</span></h2>
+    <p>My educational qualifications.</p>
+  </div>
+
+  <div class="education-grid">
+    <div class="education-card reveal"><i class="fa-solid fa-graduation-cap"></i><h3>Bachelor of Technology</h3><p>SRK Institute of Technology</p><p>Electronics Engineering (VLSI Design and Technology)</p><p>2023 – 2027</p><span class="grade">CGPA: 7.98</span></div>
+    <div class="education-card reveal"><i class="fa-solid fa-school"></i><h3>Intermediate — MPC</h3><p>JMJ College for Women</p><p>2021 – 2023</p><span class="grade">896 / 1000</span></div>
+    <div class="education-card reveal"><i class="fa-solid fa-book"></i><h3>SSC</h3><p>VSR & JDM ZP High School</p><p>2020 – 2021</p><span class="grade">486 / 600</span></div>
+  </div>
+</div>
+</section>
+
+<!-- ACHIEVEMENTS - NO VISIBLE PHOTOS -->
+<section id="achievements">
+<div class="container">
+  <div class="heading reveal">
+    <small>06 / RECOGNITION</small>
+    <h2>Academic <span>Achievements</span></h2>
+    <p>Academic recognition received during my B.Tech studies.</p>
+  </div>
+
+  <div class="hidden-grid">
+    <div class="hidden-card reveal">
+      <div class="cert-icon"><i class="fa-solid fa-award"></i></div>
+      <h3>First Rank in Class — I Year, II Semester (1-2)</h3>
+      <p>Academic performance recognition.</p>
+      <button class="view-btn" onclick="showCertificate('achievement1')"><i class="fa-regular fa-eye"></i> View Certificate</button>
+    </div>
+
+    <div class="hidden-card reveal">
+      <div class="cert-icon"><i class="fa-solid fa-award"></i></div>
+      <h3>First Rank in Class — II Year, II Semester (2-2)</h3>
+      <p>Academic performance recognition.</p>
+      <button class="view-btn" onclick="showCertificate('achievement2')"><i class="fa-regular fa-eye"></i> View Certificate</button>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- CERTIFICATES - NO VISIBLE PHOTOS -->
+<section id="certificates">
+<div class="container">
+  <div class="heading reveal">
+    <small>07 / CERTIFICATIONS</small>
+    <h2>My <span>Certificates</span></h2>
+    <p>Training, technical learning and participation certificates.</p>
+  </div>
+
+  <p class="note">Certificate images are hidden. Click "View Certificate" to open each one.</p>
+
+  <div class="hidden-grid">
+
+    <div class="hidden-card reveal">
+      <div class="cert-icon"><i class="fa-solid fa-certificate"></i></div>
+      <h3>VLSI Design Flow: RTL to GDS</h3>
+      <p>NPTEL — 12-week course</p>
+      <button class="view-btn" onclick="showCertificate('nptel1')"><i class="fa-regular fa-eye"></i> View Certificate</button>
+    </div>
+
+    <div class="hidden-card reveal">
+      <div class="cert-icon"><i class="fa-solid fa-certificate"></i></div>
+      <h3>Digital Design with Verilog</h3>
+      <p>NPTEL — IIT Guwahati, 12-week course</p>
+      <button class="view-btn" onclick="showCertificate('nptel2')"><i class="fa-regular fa-eye"></i> View Certificate</button>
+    </div>
+
+    <div class="hidden-card reveal">
+      <div class="cert-icon"><i class="fa-solid fa-microchip"></i></div>
+      <h3>VLSI Internship</h3>
+      <p>YoungMinds Technology Solutions</p>
+      <button class="view-btn" onclick="showCertificate('youngminds')"><i class="fa-regular fa-eye"></i> View Certificate</button>
+    </div>
+
+    <div class="hidden-card reveal">
+      <div class="cert-icon"><i class="fa-solid fa-industry"></i></div>
+      <h3>Semiconductor & Manufacturing Training</h3>
+      <p>Ethical Edubrica</p>
+      <button class="view-btn" onclick="showCertificate('ethical')"><i class="fa-regular fa-eye"></i> View Certificate</button>
+    </div>
+
+    <div class="hidden-card reveal">
+      <div class="cert-icon"><i class="fa-solid fa-vial"></i></div>
+      <h3>VLSI Verification Internship</h3>
+      <p>KT Semicon</p>
+      <button class="view-btn" onclick="showCertificate('kt')"><i class="fa-regular fa-eye"></i> View Certificate</button>
+    </div>
+
+    <div class="hidden-card reveal">
+      <div class="cert-icon"><i class="fa-solid fa-users"></i></div>
+      <h3>Technical Symposium Participation</h3>
+      <p>Technikos Festa — R.V.R. & J.C. College of Engineering</p>
+      <button class="view-btn" onclick="showCertificate('participation')"><i class="fa-regular fa-eye"></i> View Certificate</button>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<div class="container">
+  <div class="contact-box reveal">
+    <h2>Let's <span>Connect</span></h2>
+    <p>I am interested in learning opportunities and internship roles related to VLSI Design and Verification. Connect with me through GitHub or LinkedIn.</p>
+    <div class="contact-links">
+      <div class="social-links">
+    <a href="https://github.com/neelimasingamsetti/"
+       target="_blank" rel="noopener noreferrer"
+       class="social-icon" aria-label="GitHub">
+        <i class="fab fa-github"></i>
+    </a>
+
+    <a href="https://www.linkedin.com/in/singamsetti-neelima-b43b9a3a6/"
+       target="_blank" rel="noopener noreferrer"
+       class="social-icon" aria-label="LinkedIn">
+        <i class="fab fa-linkedin-in"></i>
+    </a>
+</div>
+    </div>
+  </div>
+</div>
+</section>
+
+</main>
+
+<footer>
+  Designed & Developed by <span>Singamsetti Neelima</span><br>
+  © <span id="year"></span> All Rights Reserved.
+</footer>
+
+<!-- IMAGE POPUP -->
+<div class="modal" id="imageModal" onclick="modalBackgroundClose(event)">
+  <div class="modal-content">
+    <button class="close" onclick="closeModal()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <img id="modalImage" src="" alt="Certificate preview">
+  </div>
+</div>
+
+<script>
+/* Certificate image URLs */
+const certificates = {
+  nptel1: "https://i.ibb.co/svp4zgBJ/Cert-NPTEL-VLSI-Design-Flow-RTL-to-GDS.png",
+  nptel2: "https://i.ibb.co/gZpGyC3q/NPTEL-cert-digital-Design-with-verilog.png",
+  youngminds: "https://i.ibb.co/VY7gW8kq/Cert-Young-Mind-TK192954-S-Neelima-IC.png",
+  ethical: "https://i.ibb.co/1fkG1FH9/Screenshot-2026-12-11-083525.png",
+  kt: "https://i.ibb.co/LXY4MMRH/Screenshot-2026-12-11-083441.png",
+  participation: "https://i.ibb.co/xxN39hF/Screenshot-2026-12-11-083604.png",
+  achievement1: "https://i.ibb.co/qF1YnknJ/Whats-App-Image-2026-12-11-at-8-25-49-AM.jpg",
+  achievement2: "https://i.ibb.co/YTPb2BXr/Whats-App-Image-2026-12-11-at-8-27-16-AM.jpg"
+};
+
+/* Open selected certificate only after click */
+function showCertificate(key) {
+  const imageUrl = certificates[key];
+  if (!imageUrl) return;
+
+  const modal = document.getElementById("imageModal");
+  const image = document.getElementById("modalImage");
+
+  image.src = imageUrl;
+  modal.classList.add("active");
+  document.body.style.overflow = "hidden";
+}
+
+/* Close popup */
+function closeModal() {
+  const modal = document.getElementById("imageModal");
+  const image = document.getElementById("modalImage");
+
+  modal.classList.remove("active");
+  image.src = "";
+  document.body.style.overflow = "";
+}
+
+function modalBackgroundClose(event) {
+  if (event.target.id === "imageModal") closeModal();
+}
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeModal();
+});
+
+/* Mobile menu */
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("active");
+  const icon = menuBtn.querySelector("i");
+  icon.classList.toggle("fa-bars");
+  icon.classList.toggle("fa-xmark");
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("active");
+    menuBtn.querySelector("i").classList.add("fa-bars");
+    menuBtn.querySelector("i").classList.remove("fa-xmark");
+  });
+});
+
+/* Scroll reveal */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
+
+/* Footer year */
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
